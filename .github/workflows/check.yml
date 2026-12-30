@@ -1,0 +1,19 @@
+name: Check desk
+on: [push, pull_request]
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: docker compose up --build -d --wait
+      - run: docker compose exec -T desk pytest -q -p no:cacheprovider
+      - run: |
+          pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:8000/
+          python browser.py
+      - if: always()
+        run: docker compose down
