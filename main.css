@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+body{background:#f6f6ef;color:#162f2c;font:16px/1.5 system-ui;margin:0}
+main{max-width:820px;margin:auto;padding:0 4% 40px}
+header,form{display:flex;align-items:center;gap:14px;border-bottom:1px solid #ccd5ca;padding:16px 0}
+header{margin-bottom:38px;font-size:13px}
+strong{font-size:22px}header button,span{margin-left:auto}
+h1{font:normal 48px Georgia;margin:4px 0 18px}
+aside{background:#d5ebda;padding:14px;margin-bottom:16px;border-radius:8px}
+input,button{border:1px solid #b8c9c2;border-radius:7px;padding:10px;font:inherit}
+input{width:100%}input[type=number]{width:66px}
+button{background:#14594f;color:white;cursor:pointer;padding:10px 16px}
+button:hover{background:#183633}button:disabled{opacity:.4;cursor:default}
+small{color:#47655c;font:13px monospace}
+output{display:block;min-height:26px;margin-top:6px}
+.low,output{color:#984715}
+.login{display:block;max-width:380px;background:white;margin:10vh auto;padding:32px;border-radius:14px}
+.login input{margin:5px 0 16px}.login button{width:100%}
+@media(max-width:560px){form,header{gap:6px;font-size:13px}button{padding:10px}small{font-size:11px}span{white-space:nowrap}strong{font-size:17px}}

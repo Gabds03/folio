@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17.5
+    environment:
+      POSTGRES_PASSWORD: local-demo
+    volumes:
+      - stock:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  desk:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:local-demo@db/postgres
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+volumes:
+  stock:
